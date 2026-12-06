@@ -510,3 +510,183 @@ body {
         font-size: 2.2rem;
     }
 }
+
+/* ================================
+   PACKAGES PAGE
+================================ */
+
+.packages-section {
+    max-width: 1150px;
+    margin: auto;
+
+    padding: 80px 20px;
+}
+
+.packages-section .section-heading > p:last-child {
+    max-width: 650px;
+    margin: 15px auto 0;
+}
+
+
+/* Package cards */
+.packages-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+    margin-top: 45px;
+
+    align-items: stretch;
+}
+
+.package-card {
+    position: relative;
+
+    background-color: #ffffff;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.package-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Package header */
+.package-header {
+    padding: 30px 20px;
+
+    text-align: center;
+
+    background-color: #f8f6f3;
+}
+
+.package-header h3 {
+    font-size: 1.5rem;
+
+    margin-bottom: 10px;
+}
+
+.package-price {
+    font-size: 2.3rem;
+
+    font-weight: bold;
+
+    color: #8b5e3c;
+
+    margin-bottom: 3px;
+}
+
+.package-header p:last-child {
+    font-size: 0.85rem;
+
+    color: #666;
+}
+
+
+/* Package body */
+.package-body {
+    padding: 30px 25px;
+
+    text-align: center;
+}
+
+.package-body > p {
+    min-height: 90px;
+
+    margin-bottom: 20px;
+}
+
+.package-body ul {
+    list-style: none;
+
+    text-align: left;
+
+    margin-bottom: 30px;
+}
+
+.package-body li {
+    padding: 8px 0;
+
+    border-bottom: 1px solid #eee;
+}
+
+
+/* Featured package */
+.featured-package {
+    border: 2px solid #8b5e3c;
+}
+
+.popular-label {
+    text-align: center;
+
+    background-color: #8b5e3c;
+
+    color: white;
+
+    padding: 8px;
+
+    font-size: 0.85rem;
+
+    font-weight: bold;
+}
+
+.package-button {
+    width: 100%;
+
+    text-align: center;
+}
+
+
+/* Custom package section */
+.package-info {
+    padding: 70px 20px;
+
+    background-color: #eee4da;
+
+    text-align: center;
+}
+
+.package-info > div {
+    max-width: 650px;
+
+    margin: auto;
+}
+
+.package-info h2 {
+    margin-bottom: 15px;
+}
+
+.package-info p {
+    margin-bottom: 25px;
+}
+
+
+/* Responsive packages */
+@media (max-width: 900px) {
+
+    .packages-grid {
+        grid-template-columns: 1fr;
+
+        max-width: 600px;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .package-body > p {
+        min-height: auto;
+    }
+}
+
