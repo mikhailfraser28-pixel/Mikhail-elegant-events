@@ -1119,3 +1119,143 @@ body {
         padding: 25px;
     }
 }
+
+/* ============================= */
+/* DASHBOARD */
+/* ============================= */
+
+.dashboard-header {
+    padding: 60px 8%;
+    background: #f0e5da;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.dashboard-header h1 {
+    margin-bottom: 10px;
+}
+
+.dashboard-header p:not(.section-label) {
+    color: #666;
+}
+
+.logout-button {
+    white-space: nowrap;
+}
+
+/* Dashboard statistics */
+
+.dashboard-section {
+    padding: 60px 8%;
+}
+
+.dashboard-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.dashboard-card h2 {
+    font-size: 2rem;
+    color: #8b5e3c;
+}
+
+.dashboard-card p {
+    color: #666;
+}
+
+/* Dashboard actions */
+
+.dashboard-actions {
+    padding: 60px 8%;
+    background: #f8f6f3;
+}
+
+.action-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.action-card {
+    display: block;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.action-card span {
+    font-size: 2rem;
+}
+
+.action-card h3 {
+    margin: 12px 0 8px;
+}
+
+.action-card p {
+    color: #666;
+}
+
+/* Dashboard responsive design */
+
+@media (max-width: 900px) {
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-header {
+        padding: 45px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-section,
+    .dashboard-actions {
+        padding: 45px 5%;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
