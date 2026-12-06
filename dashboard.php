@@ -105,7 +105,7 @@ include 'includes/header.php';
 
         <div class="action-grid">
 
-            <a href="packages.php" class="action-card">
+            <a href="manage_packages.php" class="action-card">
                 <span>📦</span>
                 <h3>Manage Packages</h3>
                 <p>Add, edit, and remove event packages.</p>

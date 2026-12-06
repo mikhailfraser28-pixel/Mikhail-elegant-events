@@ -1,163 +1,88 @@
-<?php include 'includes/header.php'; ?>
+<?php
+
+// Connect to the database
+include 'includes/db.php';
+
+include 'includes/header.php';
+
+?>
 
 <main>
 
     <!-- Page heading -->
     <section class="page-hero">
         <div>
-            <p class="section-label">EVENT PACKAGES</p>
+            <p class="section-label">OUR PACKAGES</p>
 
-            <h1>Choose Your Package</h1>
+            <h1>Choose the Right Package</h1>
 
             <p>
-                Flexible event packages designed to make planning
-                your special occasion easier.
+                We offer flexible event packages designed to make
+                planning your special occasion easier.
             </p>
         </div>
     </section>
-
 
     <!-- Packages -->
     <section class="packages-section">
 
         <div class="section-heading">
-            <p class="section-label">OUR PACKAGES</p>
-            <h2>Simple Plans for Every Occasion</h2>
-
-            <p>
-                Choose the package that best fits your event.
-                Packages can also be customized to meet your needs.
-            </p>
+            <p class="section-label">EVENT PACKAGES</p>
+            <h2>Our Packages</h2>
         </div>
 
+        <div class="package-grid">
 
-        <div class="packages-grid">
+            <?php
 
-            <!-- Basic Package -->
-            <article class="package-card">
+            // Get all packages from the database
+            $result = $conn->query(
+                "SELECT * FROM packages ORDER BY price ASC"
+            );
 
-                <div class="package-header">
-                    <h3>Essential</h3>
-                    <p class="package-price">$500</p>
-                    <p>Starting price</p>
-                </div>
+            // Display each package
+            while ($package = $result->fetch_assoc()):
 
-                <div class="package-body">
+            ?>
 
-                    <p>
-                        A simple option for smaller events that
-                        need professional setup and coordination.
+                <article class="package-card">
+
+                    <h3>
+                        <?php echo htmlspecialchars($package["name"]); ?>
+                    </h3>
+
+                    <p class="package-price">
+                        $<?php echo number_format($package["price"], 2); ?>
                     </p>
 
-                    <ul>
-                        <li>✓ Basic event planning</li>
-                        <li>✓ Venue setup</li>
-                        <li>✓ Basic decorations</li>
-                        <li>✓ Event schedule</li>
-                        <li>✓ Day-of support</li>
-                    </ul>
+                    <p>
+                        <?php echo htmlspecialchars($package["description"]); ?>
+                    </p>
 
-                    <a href="contact.php" class="btn package-button">
+                    <a href="contact.php" class="btn">
                         Choose Package
                     </a>
 
-                </div>
+                </article>
 
-            </article>
-
-
-            <!-- Premium Package -->
-            <article class="package-card featured-package">
-
-                <div class="popular-label">
-                    Most Popular
-                </div>
-
-                <div class="package-header">
-                    <h3>Signature</h3>
-                    <p class="package-price">$1,000</p>
-                    <p>Starting price</p>
-                </div>
-
-                <div class="package-body">
-
-                    <p>
-                        A complete planning package for clients who
-                        want a more detailed and personalized event.
-                    </p>
-
-                    <ul>
-                        <li>✓ Full event planning</li>
-                        <li>✓ Venue setup and decoration</li>
-                        <li>✓ Theme planning</li>
-                        <li>✓ Vendor coordination</li>
-                        <li>✓ Event-day coordination</li>
-                        <li>✓ Guest arrangements</li>
-                    </ul>
-
-                    <a href="contact.php" class="btn package-button">
-                        Choose Package
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- Deluxe Package -->
-            <article class="package-card">
-
-                <div class="package-header">
-                    <h3>Luxury</h3>
-                    <p class="package-price">$1,500</p>
-                    <p>Starting price</p>
-                </div>
-
-                <div class="package-body">
-
-                    <p>
-                        Our most comprehensive option for larger
-                        events requiring full planning support.
-                    </p>
-
-                    <ul>
-                        <li>✓ Complete event planning</li>
-                        <li>✓ Full venue styling</li>
-                        <li>✓ Custom decorations</li>
-                        <li>✓ Vendor management</li>
-                        <li>✓ Guest coordination</li>
-                        <li>✓ Full event-day support</li>
-                    </ul>
-
-                    <a href="contact.php" class="btn package-button">
-                        Choose Package
-                    </a>
-
-                </div>
-
-            </article>
+            <?php endwhile; ?>
 
         </div>
 
     </section>
 
+    <!-- Call to action -->
+    <section class="packages-cta">
 
-    <!-- Package information -->
-    <section class="package-info">
+        <h2>Need Something Different?</h2>
 
-        <div>
-            <h2>Need Something Different?</h2>
+        <p>
+            Contact us if you need a custom event package.
+        </p>
 
-            <p>
-                Every event is different. If one of our packages does
-                not fit your needs, contact us and we can discuss a
-                customized event plan.
-            </p>
-
-            <a href="contact.php" class="btn">
-                Request a Custom Package
-            </a>
-        </div>
+        <a href="contact.php" class="btn">
+            Contact Us
+        </a>
 
     </section>
 
