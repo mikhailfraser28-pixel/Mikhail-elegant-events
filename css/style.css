@@ -1,0 +1,152 @@
+/* ================================
+   GENERAL STYLES
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f8f6f3;
+    color: #333;
+}
+
+/* ================================
+   NAVIGATION BAR
+================================ */
+
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Website name */
+.logo {
+    text-decoration: none;
+    color: #8b5e3c;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+/* Navigation links */
+.nav-links {
+    list-style: none;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #8b5e3c;
+}
+
+/* Login button */
+.nav-login {
+    background-color: #8b5e3c;
+    color: white !important;
+
+    padding: 8px 18px;
+    border-radius: 5px;
+}
+
+.nav-login:hover {
+    background-color: #6f472d;
+}
+
+/* Mobile menu button */
+.menu-toggle {
+    display: none;
+
+    background: none;
+    border: none;
+
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #333;
+    color: white;
+    margin-top: 50px;
+}
+
+/* ================================
+   RESPONSIVE NAVIGATION
+================================ */
+
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+        top: 70px;
+        left: 0;
+
+        width: 100%;
+
+        background-color: #ffffff;
+
+        flex-direction: column;
+        gap: 0;
+
+        padding: 15px 0;
+
+        border-bottom: 1px solid #ddd;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px;
+    }
+
+    .nav-login {
+        display: inline-block !important;
+        margin: 5px 0;
+    }
+}
