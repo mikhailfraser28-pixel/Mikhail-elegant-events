@@ -1,4 +1,54 @@
-<?php include 'includes/header.php'; ?>
+<?php
+
+// Connect to the database
+include 'includes/db.php';
+
+// Message shown to the user
+$success_message = "";
+$error_message = "";
+
+// Check if the form was submitted
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    // Get and clean form data
+    $name = trim($_POST["name"]);
+    $email = trim($_POST["email"]);
+    $subject = trim($_POST["subject"]);
+    $message = trim($_POST["message"]);
+
+    // Check that all fields contain information
+    if (empty($name) || empty($email) || empty($subject) || empty($message)) {
+
+        $error_message = "Please fill in all fields.";
+
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
+        $error_message = "Please enter a valid email address.";
+
+    } else {
+
+        // Prepared statement helps protect against SQL injection
+        $stmt = $conn->prepare(
+            "INSERT INTO messages (name, email, subject, message)
+             VALUES (?, ?, ?, ?)"
+        );
+
+        $stmt->bind_param("ssss", $name, $email, $subject, $message);
+
+        // Save the message
+        if ($stmt->execute()) {
+            $success_message = "Your message has been sent successfully!";
+        } else {
+            $error_message = "Something went wrong. Please try again.";
+        }
+
+        $stmt->close();
+    }
+}
+
+include 'includes/header.php';
+
+?>
 
 <main>
 
@@ -38,6 +88,7 @@
 
                     <div class="contact-detail">
                         <div class="contact-icon">📍</div>
+
                         <div>
                             <h3>Location</h3>
                             <p>St. George's, Grenada</p>
@@ -46,6 +97,7 @@
 
                     <div class="contact-detail">
                         <div class="contact-icon">📧</div>
+
                         <div>
                             <h3>Email</h3>
                             <p>info@eleganteventsgd.com</p>
@@ -54,6 +106,7 @@
 
                     <div class="contact-detail">
                         <div class="contact-icon">📞</div>
+
                         <div>
                             <h3>Phone</h3>
                             <p>+1 (473) 555-0123</p>
@@ -68,6 +121,20 @@
             <div class="contact-form-container">
 
                 <h2>Send Us a Message</h2>
+
+                <!-- Success message -->
+                <?php if (!empty($success_message)): ?>
+                    <div class="success-message">
+                        <?php echo htmlspecialchars($success_message); ?>
+                    </div>
+                <?php endif; ?>
+
+                <!-- Error message -->
+                <?php if (!empty($error_message)): ?>
+                    <div class="error-message">
+                        <?php echo htmlspecialchars($error_message); ?>
+                    </div>
+                <?php endif; ?>
 
                 <form id="contactForm" method="POST" action="contact.php">
 
@@ -140,7 +207,7 @@
 
     </section>
 
-    <!-- Contact CTA -->
+    <!-- Contact process -->
     <section class="contact-process">
 
         <div class="section-heading">
@@ -152,7 +219,9 @@
 
             <article class="process-card">
                 <div class="process-number">1</div>
+
                 <h3>Tell Us Your Ideas</h3>
+
                 <p>
                     Send us information about your event,
                     date, and what you have in mind.
@@ -161,7 +230,9 @@
 
             <article class="process-card">
                 <div class="process-number">2</div>
+
                 <h3>Choose Your Package</h3>
+
                 <p>
                     Select a package that fits your event
                     or ask us about a custom option.
@@ -170,7 +241,9 @@
 
             <article class="process-card">
                 <div class="process-number">3</div>
+
                 <h3>Enjoy Your Event</h3>
+
                 <p>
                     We help organize the details so you
                     can focus on enjoying your special occasion.
