@@ -1,2 +1,2 @@
 [phases.setup]
-nixpack = ["php", "phpExtentions.mysqli"]
+nixPkgs = ["php", "phpExtensions.mysqli"]
