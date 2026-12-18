@@ -1,10 +1,10 @@
 <?php
 
 // Aiven database connection
-$host = "mysql-3249bd57-mikhailfraser28-b222.d.aivencloud.com";
-$port = 11420;
+$host = "mysql-3cf77110-projectmusic37-b4c0.g.aivencloud.com";
+$port = 15863;
 $username = "avnadmin";
-$password = "AVNS_Vje89l5l2pnxDuVnBNS";
+$password = "AVNS_LeFsZ75Mfpyw42gn7Nv";
 $database = "elegant_events";
 
 // Create database connection
